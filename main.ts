@@ -1,1 +1,2 @@
-let fs=require('fs'),o=process.env.MAKEFUN_OUTPUT_DIR||'/output',i=process.env.MAKEFUN_INPUT_DIR||'/input';for(const n of fs.readdirSync(i))fs.writeFileSync(o+'/'+n.slice(0,-2)+'out',fs.readFileSync(i+'/'+n).map(b=>(b|32)-97>>>0<26?b^32:b));
+let fs=require('fs'),i=process.env.MAKEFUN_INPUT_DIR||'/input',o=process.env.MAKEFUN_OUTPUT_DIR||'/output';
+for(const n of fs.readdirSync(i))fs.writeFileSync(o+'/'+n.slice(0,-2)+'out',fs.readFileSync(i+'/'+n).map(b=>(b|32)-97>>>0<26?b^32:b));
